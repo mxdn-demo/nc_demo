@@ -1,0 +1,13 @@
+deploy_stage:
+  stage: deploy_dev
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - "cd /var/www/dev-api.novaconnect.kz && git fetch && git reset --hard origin/develop && git pull origin develop && composer install"
+  only:
+    - develop
+  tags:
+    - dev
+
+stages:
+  - deploy_dev
